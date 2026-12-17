@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>the.keychaincentre — Small Things. Big Vibes.</title>
+  <meta name="description" content="Curated keychains & Christmas Special Gift Hampers for Men & Women by the.keychaincentre. Customise or pick a Surprise Box and order directly on WhatsApp or Instagram." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — OPTISHIELD MIDNIGHT AESTHETIC
+       Flat dark surfaces, crisp 1px borders, zero heavy drop shadows.
+    ===================================================================== */
+    :root {
+      --bg-midnight: #0B132B;
+      --bg-card: #131C3A;
+      --bg-inner: #0F172A;
+      --bg-header: rgba(11, 19, 43, 0.82);
+      --border: #23315E;
+      --border-soft: rgba(35, 49, 94, 0.7);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #F59E0B;
+      --amber-hover: #FBBF24;
+      --amber-text: #0B132B;
+      --sky: #38BDF8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --gold: #E5C158;
+
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-tagline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius-card: 16px;
+      --radius-inner: 12px;
+      --radius-pill: 999px;
+      --radius-sheet: 18px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-midnight);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-midnight);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =====================================================================
+       2. ONE-TIME FULLSCREEN LOGO LOADING SCREEN
+       Dense diagonal (-14deg) drifting ticker pill rows + centered KC crest
+    ===================================================================== */
+    #loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg-midnight);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-bg-rows {
+      position: absolute;
+      inset: -25%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      transform: rotate(-14deg);
+      opacity: 0.78;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .ticker-row {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .ticker-row.dir-left {
+      animation: driftLeft 26s linear infinite;
+    }
+
+    .ticker-row.dir-right {
+      animation: driftRight 28s linear infinite;
+    }
+
+    .loader-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .loader-pill.green {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.10);
+      border-color: rgba(74, 222, 128, 0.30);
+    }
+
+    .loader-pill.sky {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.10);
+      border-color: rgba(56, 189, 248, 0.30);
+    }
+
+    @keyframes driftLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes driftRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .loader-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(11, 19, 43, 0.94) 0%, rgba(11, 19, 43, 0.72) 48%, rgba(11, 19, 43, 0.32) 100%);
+      pointer-events: none;
+    }
+
+    .loader-center-card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 30px 34px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+    }
+
+    .loader-logo-wrap {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border: 1px solid rgba(229, 193, 88, 0.45);
+      background: radial-gradient(circle, rgba(229, 193, 88, 0.16) 0%, rgba(11, 19, 43, 0.2) 70%);
+      animation: logoPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .loader-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 18px;
+      margin-bottom: 14px;
+    }
+
+    .loader-bars span {
+      width: 4px;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--emerald);
+      animation: barBob 0.9s ease-in-out infinite;
+    }
+
+    .loader-bars span:nth-child(2) { animation-delay: 0.12s; background: var(--amber); }
+    .loader-bars span:nth-child(3) { animation-delay: 0.24s; background: var(--sky); }
+    .loader-bars span:nth-child(4) { animation-delay: 0.36s; background: var(--emerald); }
+
+    @keyframes barBob {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .loader-brand {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .loader-brand .accent {
+      color: var(--emerald);
+    }
+
+    .loader-sub {
+      font-family: var(--font-tagline);
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       3. STICKY FROSTED HEADER & HORIZONTAL MARQUEE TICKER
+    ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 8px 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-name .accent {
+      color: var(--emerald);
+    }
+
+    .brand-tag {
+      font-family: var(--font-tagline);
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--emerald);
+    }
+
+    .icon-btn.insta-btn {
+      color: var(--sky);
+    }
+
+    .icon-btn.insta-btn:hover {
+      border-color: var(--sky);
+    }
+
+    .icon-btn .label-desktop {
+      display: none;
+    }
+
+    @media (min-width: 680px) {
+      .icon-btn .label-desktop {
+        display: inline;
+      }
+      .brand-name {
+        font-size: 18px;
+      }
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: var(--amber);
+      color: var(--amber-text);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--bg-midnight);
+    }
+
+    .marquee-bar {
+      background: var(--bg-inner);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      padding: 7px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .marquee-track span strong {
+      color: var(--amber);
+    }
+
+    .marquee-track span.em {
+      color: var(--emerald);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       4. HERO BANNER & KPI / TRUST STRIP
+    ===================================================================== */
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1.3fr 0.7fr;
+        padding: 34px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--rose-soft);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: var(--rose);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.2vw, 40px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title .hl-gold {
+      color: var(--amber);
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--amber);
+      color: var(--amber-text);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--emerald);
+    }
+
+    .btn-sky {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--sky);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      transition: border-color 0.18s ease;
+    }
+
+    .btn-sky:hover {
+      border-color: var(--sky);
+    }
+
+    .hero-visual {
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .hero-visual-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Trust / KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0 26px;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .kpi-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       5. INTERACTIVE TABBED PANELS & PRODUCT GRID
+    ===================================================================== */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--emerald);
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .product-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+    }
+
+    .card-art {
+      position: relative;
+      height: 168px;
+      background: var(--bg-inner);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .badge-row {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .pill-emerald {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .pill-rose {
+      color: var(--rose);
+      background: var(--rose-soft);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .pill-sky {
+      color: var(--sky);
+      background: var(--sky-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .pill-amber {
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .sku-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+      background: rgba(11, 19, 43, 0.85);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .card-cat {
+      font-family: var(--font-tagline);
+      font-size: 11px;
+      color: var(--sky);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .price-now {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-mrp {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .card-actions button {
+      padding: 9px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    /* Info / Offers / How-to-Order Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .info-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .alert-left {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    .alert-left.emerald {
+      border-left: 4px solid var(--emerald);
+    }
+
+    .alert-left.rose {
+      border-left: 4px solid var(--rose);
+    }
+
+    .alert-left.amber {
+      border-left: 4px solid var(--amber);
+    }
+
+    .code-copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-inner);
+      border: 1px dashed var(--emerald);
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: var(--amber-text);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* =====================================================================
+       6. SLIDE-UP BOTTOM SHEET / DRAWER MODAL
+    ===================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(5, 11, 24, 0.72);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-backdrop.open .bottom-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle-wrap {
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sheet-handle {
+      width: 44px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .sheet-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    .sheet-close:hover {
+      border-color: var(--rose);
+      color: var(--text-primary);
+    }
+
+    .sheet-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .text-input:focus, .select-input:focus {
+      border-color: var(--emerald);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-option {
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      text-align: left;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .mode-option.selected {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .mode-option strong {
+      display: block;
+      font-size: 12.5px;
+      font-family: var(--font-display);
+    }
+
+    .mode-option span {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+    }
+
+    .cart-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: var(--font-display);
+    }
+
+    .cart-item-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .summary-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 2px;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Toast message */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 900;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-inner);
+      border: 1px solid var(--emerald);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-inner);
+      padding: 30px 16px 36px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-row,
+      .marquee-track,
+      .loader-logo-wrap,
+      .loader-bars span,
+      .status-dot {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =================================================================
+       ONE-TIME FULLSCREEN LOGO LOADING SCREEN
+  ================================================================== -->
+  <div id="loader-overlay" role="status" aria-label="Loading storefront">
+    <div class="loader-bg-rows" id="loader-rows"></div>
+    <div class="loader-vignette"></div>
+    <div class="loader-center-card">
+      <div class="loader-logo-wrap" id="loader-logo-slot"></div>
+      <div class="loader-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="loader-brand">the.<span class="accent">keychaincentre</span></div>
+      <div class="loader-sub">Curating festive hampers…</div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       STICKY FROSTED HEADER & HORIZONTAL MARQUEE
+  ================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="the.keychaincentre home">
+        <span id="header-logo-slot"></span>
+        <span class="brand-text">
+          <span class="brand-name">the.<span class="accent">keychaincentre</span></span>
+          <span class="brand-tag">Small Things. Big Vibes.</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <span class="status-pill" title="Orders Open">
+          <span class="status-dot"></span>
+          <span>Orders Open</span>
+        </span>
+
+        <a
+          id="header-insta-link"
+          href="https://www.instagram.com/the.keychaincentre/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-btn insta-btn"
+          aria-label="Follow on Instagram"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span class="label-desktop">@the.keychaincentre</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="bell-btn" aria-label="Store announcements">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="cart-btn" aria-label="Open cart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="label-desktop">Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee-bar" aria-label="Live store offers">
+    <div class="marquee-track">
+      <span>🎄 <strong>CHRISTMAS SPECIAL HAMPERS</strong> ARE LIVE</span>
+      <span class="em">● FREE DELIVERY ON ORDERS ₹499+</span>
+      <span>🎁 REFER &amp; EARN <strong>₹20 OFF</strong> WITH CODE <strong>REFER20</strong></span>
+      <span class="em">● CUSTOMISE EXACT PIECES (+₹50) OR PICK A SURPRISE BOX</span>
+      <span>📲 ORDER DIRECTLY ON <strong>WHATSAPP</strong> OR <strong>INSTAGRAM DM</strong></span>
+      <span>🎄 <strong>CHRISTMAS SPECIAL HAMPERS</strong> ARE LIVE</span>
+      <span class="em">● FREE DELIVERY ON ORDERS ₹499+</span>
+      <span>🎁 REFER &amp; EARN <strong>₹20 OFF</strong> WITH CODE <strong>REFER20</strong></span>
+      <span class="em">● CUSTOMISE EXACT PIECES (+₹50) OR PICK A SURPRISE BOX</span>
+      <span>📲 ORDER DIRECTLY ON <strong>WHATSAPP</strong> OR <strong>INSTAGRAM DM</strong></span>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MAIN CONTENT
+  ================================================================== -->
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <div class="hero-eyebrow">🎄 WE'RE BACK &amp; OPEN · LIMITED CHRISTMAS SLOTS</div>
+          <h1 class="hero-title">
+            Keychains Upgraded Into <span class="hl-gold">Complete Gift Hampers</span>
+          </h1>
+          <p class="hero-desc">
+            Every box spotlights our signature resin or character keychain at the center, paired with curated stainless steel &amp; fashion accessories for Men and Women. Pick every piece yourself or let us surprise you!
+          </p>
+          <div class="hero-ctas">
+            <button type="button" class="btn-primary" id="hero-shop-btn">
+              Explore Hampers
+            </button>
+            <button type="button" class="btn-secondary" id="hero-wa-btn">
+              Order on WhatsApp
+            </button>
+            <a
+              id="hero-insta-link"
+              href="https://www.instagram.com/the.keychaincentre/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-sky"
+            >
+              DM on Instagram
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div id="hero-logo-slot"></div>
+          <div class="hero-visual-badge">REFER20 · ₹20 OFF</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary);">
+            Black &amp; gold gift boxes · Free delivery on ₹499+
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / KPI Strip -->
+    <section class="kpi-grid" aria-label="Store highlights">
+      <div class="kpi-card">
+        <div class="kpi-icon">🚚</div>
+        <div>
+          <div class="kpi-title">Free Delivery</div>
+          <div class="kpi-sub">On hampers ₹499+</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">⭐</div>
+        <div>
+          <div class="kpi-title">4.8★ Rated</div>
+          <div class="kpi-sub">Loved by keychain fam</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🎁</div>
+        <div>
+          <div class="kpi-title">Custom / Surprise</div>
+          <div class="kpi-sub">Your hamper, your way</div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">⚡</div>
+        <div>
+          <div class="kpi-title">Fast Dispatch</div>
+          <div class="kpi-sub">Christmas slots open</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Tabs -->
+    <section id="catalog">
+      <div class="tabs-bar" role="tablist" aria-label="Store categories">
+        <button type="button" class="tab-btn active" data-tab="featured" role="tab" aria-selected="true">Featured</button>
+        <button type="button" class="tab-btn" data-tab="her" role="tab" aria-selected="false">For Her</button>
+        <button type="button" class="tab-btn" data-tab="him" role="tab" aria-selected="false">For Him</button>
+        <button type="button" class="tab-btn" data-tab="offers" role="tab" aria-selected="false">Offers</button>
+        <button type="button" class="tab-btn" data-tab="how" role="tab" aria-selected="false">How to Order</button>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="panel-title">Featured Christmas Hampers &amp; Drops</h2>
+        <span class="section-count" id="panel-count"></span>
+      </div>
+
+      <div id="panel-content"></div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       CLEAN FOOTER
+  ================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div id="footer-logo-slot"></div>
+      <div class="brand-name">the.<span class="accent">keychaincentre</span></div>
+      <div class="footer-links">
+        <button type="button" class="btn-primary" id="footer-wa-btn">Chat &amp; Order on WhatsApp</button>
+        <a
+          id="footer-insta-link"
+          href="https://www.instagram.com/the.keychaincentre/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-sky"
+        >
+          @the.keychaincentre
+        </a>
+      </div>
+      <p class="footer-copy">© 2026 the.keychaincentre · Small Things. Big Vibes.</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       SLIDE-UP BOTTOM SHEET (QUICK-VIEW, CART, ANNOUNCEMENTS)
+  ================================================================== -->
+  <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-handle-wrap"><span class="sheet-handle"></span></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="sheet-title">Details</h3>
+        <button type="button" class="sheet-close" id="sheet-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =================================================================
+       STOREFRONT OWNER CONFIG — YAHAN SE APNA NUMBER & INSTA UPDATE KAREIN
+       -----------------------------------------------------------------
+       1. Replace XXXXXXXXXX with your 10-digit WhatsApp number (keep 91 prefix for India).
+       2. Update INSTAGRAM_HANDLE / INSTAGRAM_URL if your handle ever changes.
+    ================================================================== */
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // e.g., "919876543210"
+    const INSTAGRAM_HANDLE = "the.keychaincentre";
+    const INSTAGRAM_URL = "https://www.instagram.com/the.keychaincentre/";
+
+    const CUSTOMISE_FEE = 50;
+    const FREE_SHIPPING_THRESHOLD = 499;
+    const SHIPPING_FEE = 50;
+    const REFERRAL_CODE = "REFER20";
+    const REFERRAL_DISCOUNT = 20;
+
+    /* =================================================================
+       INLINE SVG GOLD KC CREST LOGO (Used in Loader, Header, Hero, Footer)
+    ================================================================== */
+    function getKCLogoSVG(size = 38) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KC Crest Logo">
+          <defs>
+            <linearGradient id="kcGold" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="50%" stop-color="#E5C158" />
+              <stop offset="100%" stop-color="#B4831D" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="#0B132B" stroke="url(#kcGold)" stroke-width="2.5" />
+          <circle cx="60" cy="60" r="49" stroke="url(#kcGold)" stroke-width="1" stroke-opacity="0.85" />
+          <!-- Small crown -->
+          <path d="M46 37L43 26L53 32L60 22L67 32L77 26L74 37H46Z" fill="url(#kcGold)" />
+          <!-- KC Monogram -->
+          <text x="60" y="76" text-anchor="middle" fill="url(#kcGold)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" letter-spacing="-2">KC</text>
+          <!-- Brand tagline -->
+          <text x="60" y="92" text-anchor="middle" fill="#FDE68A" font-family="'Space Grotesk', sans-serif" font-size="7.2" font-weight="600" letter-spacing="0.4">the.keychaincentre</text>
+        </svg>
+      `;
+    }
+
+    /* =================================================================
+       PRODUCT CATALOG — EDIT PRICES, SKUS OR DESCRIPTIONS HERE
+    ================================================================== */
+    const PRODUCTS = [
+      {
+        id: "mini-gift",
+        sku: "KC-XMAS-299",
+        category: "featured",
+        tabs: ["featured", "her", "him"],
+        catLabel: "Budget Gift",
+        title: "Mini Christmas Gift Box",
+        desc: "1 signature keychain + 2 light curated accessories packed in our black & gold gift box.",
+        price: 299,
+        mrp: 399,
+        badge: "IN STOCK",
+        badgeType: "emerald",
+        alertType: "emerald",
+        alertText: "In Stock · Ready to dispatch in 24–48 hrs.",
+        artType: "box"
+      },
+      {
+        id: "hamper-her",
+        sku: "KC-HER-499",
+        category: "her",
+        tabs: ["featured", "her"],
+        catLabel: "For Her · Classic",
+        title: "Christmas Hamper for Her",
+        desc: "Hero resin/character keychain in the center + earrings, necklace, bracelet & ring curated for her.",
+        price: 499,
+        mrp: 699,
+        badge: "BESTSELLER",
+        badgeType: "amber",
+        alertType: "rose",
+        alertText: "Limited Christmas Slots · Free Delivery unlocked!",
+        artType: "her"
+      },
+      {
+        id: "hamper-him",
+        sku: "KC-HIM-499",
+        category: "him",
+        tabs: ["featured", "him"],
+        catLabel: "For Him · Classic",
+        title: "Christmas Hamper for Him",
+        desc: "Hero resin/character keychain + curated silver/black statement ring, link chain & bracelet.",
+        price: 499,
+        mrp: 699,
+        badge: "LIMITED SLOTS",
+        badgeType: "rose",
+        alertType: "rose",
+        alertText: "Limited Christmas Slots · Free Delivery unlocked!",
+        artType: "him"
+      },
+      {
+        id: "signature-custom",
+        sku: "KC-SIG-799",
+        category: "featured",
+        tabs: ["featured", "her", "him"],
+        catLabel: "Luxury Hamper",
+        title: "Signature Custom Hamper",
+        desc: "1 Hero resin/character keychain + 4 full premium pieces (stainless steel anti-tarnish picks) in a luxe box.",
+        price: 799,
+        mrp: 1099,
+        badge: "FLASH DEAL",
+        badgeType: "rose",
+        alertType: "emerald",
+        alertText: "Includes Free Delivery & priority festive packing.",
+        artType: "signature"
+      },
+      {
+        id: "earrings-hoops",
+        sku: "KC-EAR-022",
+        category: "her",
+        tabs: ["her"],
+        catLabel: "Earrings · Add-on",
+        title: "Stainless Steel Gold Hoops",
+        desc: "Ribbed gold-finish anti-tarnish hoop earrings — also available in pearl & butterfly styles.",
+        price: 149,
+        mrp: 199,
+        badge: "IN STOCK",
+        badgeType: "emerald",
+        alertType: "emerald",
+        alertText: "Stainless steel finish · Great hamper add-on.",
+        artType: "earrings"
+      },
+      {
+        id: "necklace-heart",
+        sku: "KC-NCK-104",
+        category: "her",
+        tabs: ["her"],
+        catLabel: "Necklaces · Add-on",
+        title: "Pearl Heart / Cherry Pendant",
+        desc: "Dainty stainless steel chain with your choice of pearl heart, black stone, cherry, or floral charm.",
+        price: 199,
+        mrp: 279,
+        badge: "NEW DROP",
+        badgeType: "sky",
+        alertType: "emerald",
+        alertText: "In Stock · Pairs cleanly with any Women's hamper.",
+        artType: "necklace"
+      },
+      {
+        id: "crystal-bracelet",
+        sku: "KC-BRC-201",
+        category: "her",
+        tabs: ["her"],
+        catLabel: "Bracelets · Add-on",
+        title: "Crystal Beaded Bracelet",
+        desc: "Faceted crystal beaded bracelets in clear, blush pink, champagne, black, and festive red.",
+        price: 99,
+        mrp: 149,
+        badge: "IN STOCK",
+        badgeType: "emerald",
+        alertType: "emerald",
+        alertText: "Available in 5+ colourways.",
+        artType: "bracelet"
+      },
+      {
+        id: "mens-rings",
+        sku: "KC-RNG-072",
+        category: "him",
+        tabs: ["him"],
+        catLabel: "Men's Rings · Add-on",
+        title: "Statement Signet Rings",
+        desc: "Bold oxidized silver & black-stone rings for men — pick your style or go Surprise.",
+        price: 129,
+        mrp: 199,
+        badge: "BESTSELLER",
+        badgeType: "amber",
+        alertType: "emerald",
+        alertText: "In Stock · Multiple textures & stone colours.",
+        artType: "rings"
+      },
+      {
+        id: "mens-chain",
+        sku: "KC-CHN-140",
+        category: "him",
+        tabs: ["him"],
+        catLabel: "Men's Chains · Add-on",
+        title: "Curb Link Chain / Bracelet",
+        desc: "Sleek silver or gold link chains & braided bracelets built to elevate any Men's hamper.",
+        price: 199,
+        mrp: 299,
+        badge: "LIMITED SLOTS",
+        badgeType: "rose",
+        alertType: "rose",
+        alertText: "Fast-moving festive add-on!",
+        artType: "chain"
+      }
+    ];
+
+    /* Minimal inline SVG flat artwork for product cards (no broken images) */
+    function getProductArtSVG(type) {
+      const arts = {
+        box: `<svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+          <rect x="18" y="36" width="60" height="44" rx="8" fill="#131C3A" stroke="#E5C158" stroke-width="2"/>
+          <rect x="14" y="26" width="68" height="14" rx="5" fill="#1A2547" stroke="#E5C158" stroke-width="2"/>
+          <rect x="44" y="26" width="8" height="54" fill="#F59E0B" fill-opacity="0.85"/>
+          <path d="M48 26C38 14 26 20 34 26H48Z" stroke="#E5C158" stroke-width="2"/>
+          <path d="M48 26C58 14 70 20 62 26H48Z" stroke="#E5C158" stroke-width="2"/>
+        </svg>`,
+        her: `<svg width="110" height="96" viewBox="0 0 110 96" fill="none">
+          <rect x="12" y="16" width="86" height="64" rx="10" fill="#131C3A" stroke="#23315E" stroke-width="2"/>
+          <circle cx="55" cy="50" r="16" fill="#0B132B" stroke="#E5C158" stroke-width="2"/>
+          <text x="55" y="54" text-anchor="middle" fill="#E5C158" font-family="Georgia,serif" font-size="11" font-weight="700">KC</text>
+          <circle cx="28" cy="36" r="6" stroke="#F43F5E" stroke-width="2"/>
+          <circle cx="82" cy="36" r="6" stroke="#10B981" stroke-width="2"/>
+          <circle cx="28" cy="64" r="5" stroke="#38BDF8" stroke-width="2"/>
+          <path d="M76 62C79 57 85 57 88 62" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+        him: `<svg width="110" height="96" viewBox="0 0 110 96" fill="none">
+          <rect x="12" y="16" width="86" height="64" rx="10" fill="#131C3A" stroke="#23315E" stroke-width="2"/>
+          <rect x="42" y="30" width="26" height="36" rx="5" fill="#0B132B" stroke="#38BDF8" stroke-width="2"/>
+          <text x="55" y="52" text-anchor="middle" fill="#38BDF8" font-family="Georgia,serif" font-size="10" font-weight="700">KC</text>
+          <circle cx="27" cy="40" r="7" stroke="#94A3B8" stroke-width="2.5"/>
+          <circle cx="83" cy="40" r="7" stroke="#E5C158" stroke-width="2.5"/>
+          <path d="M22 65C32 69 78 69 88 65" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>`,
+        signature: `<svg width="104" height="96" viewBox="0 0 104 96" fill="none">
+          <polygon points="52,14 62,36 86,38 68,54 73,78 52,65 31,78 36,54 18,38 42,36" fill="#131C3A" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="52" cy="49" r="11" fill="#0B132B" stroke="#E5C158" stroke-width="2"/>
+          <text x="52" y="53" text-anchor="middle" fill="#E5C158" font-family="Georgia,serif" font-size="9" font-weight="700">KC</text>
+        </svg>`,
+        earrings: `<svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+          <circle cx="34" cy="50" r="14" stroke="#E5C158" stroke-width="4"/>
+          <circle cx="62" cy="50" r="14" stroke="#E5C158" stroke-width="4"/>
+        </svg>`,
+        necklace: `<svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+          <path d="M22 22C26 56 70 56 74 22" stroke="#E5C158" stroke-width="2"/>
+          <path d="M48 76C48 76 34 65 34 56C34 51 38 48 42 48C45 48 47 50 48 52C49 50 51 48 54 48C58 48 62 51 62 56C62 65 48 76 48 76Z" fill="#131C3A" stroke="#E5C158" stroke-width="2"/>
+        </svg>`,
+        bracelet: `<svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+          <circle cx="48" cy="48" r="24" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 5"/>
+          <circle cx="48" cy="24" r="4" fill="#F43F5E"/>
+          <circle cx="72" cy="48" r="4" fill="#E5C158"/>
+          <circle cx="48" cy="72" r="4" fill="#10B981"/>
+          <circle cx="24" cy="48" r="4" fill="#38BDF8"/>
+        </svg>`,
+        rings: `<svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+          <circle cx="38" cy="52" r="16" stroke="#94A3B8" stroke-width="5"/>
+          <rect x="31" y="33" width="14" height="8" rx="2" fill="#0B132B" stroke="#E5C158" stroke-width="2"/>
+          <circle cx="62" cy="50" r="14" stroke="#E5C158" stroke-width="4"/>
+        </svg>`,
+        chain: `<svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+          <rect x="18" y="38" width="22" height="14" rx="7" stroke="#94A3B8" stroke-width="3"/>
+          <rect x="37" y="44" width="22" height="14" rx="7" stroke="#E5C158" stroke-width="3"/>
+          <rect x="56" y="38" width="22" height="14" rx="7" stroke="#94A3B8" stroke-width="3"/>
+        </svg>`
+      };
+      return arts[type] || arts.box;
+    }
+
+    /* =================================================================
+       STATE
+    ================================================================== */
+    let activeTab = "featured";
+    let cart = JSON.parse(localStorage.getItem("kc_cart_v1") || "[]");
+    let appliedReferral = localStorage.getItem("kc_ref_v1") === "true";
+
+    /* =================================================================
+       HELPERS: TOAST, WHATSAPP URL, LOGO MOUNT
+    ================================================================== */
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function openWhatsAppWithMessage(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function saveCart() {
+      localStorage.setItem("kc_cart_v1", JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = totalQty;
+    }
+
+    function formatINR(num) {
+      return `₹${Number(num).toLocaleString("en-IN")}`;
+    }
+
+    /* =================================================================
+       1. LOADING SCREEN INITIALIZATION (ONE-TIME PER SESSION)
+    ================================================================== */
+    function initLoader() {
+      const overlay = document.getElementById("loader-overlay");
+      const rowsEl = document.getElementById("loader-rows");
+
+      if (sessionStorage.getItem("kc_loader_seen") === "1") {
+        overlay.classList.add("hidden");
+        return;
+      }
+
+      const pills = [
+        "KC-XMAS-499 · -20%",
+        "RESIN KEYCHAIN · IN STOCK",
+        "HAMPER FOR HER · ₹499",
+        "HAMPER FOR HIM · ₹499",
+        "REFER & EARN · ₹20 OFF",
+        "SECRET SANTA · UNDER ₹500",
+        "CUSTOMISE IT · +₹50",
+        "SURPRISE BOX · READY",
+        "GOLD HOOPS · KC-EAR-022",
+        "CRYSTAL BRACELET · NEW DROP",
+        "PEARL HEART NECKLACE",
+        "KC-SIG-799 · FLASH DEAL"
+      ];
+
+      let html = "";
+      for (let r = 0; r < 14; r++) {
+        const dir = r % 2 === 0 ? "dir-left" : "dir-right";
+        let rowContent = "";
+        for (let i = 0; i < 12; i++) {
+          const text = pills[(r * 3 + i) % pills.length];
+          const color = (r + i) % 2 === 0 ? "green" : "sky";
+          rowContent += `<span class="loader-pill ${color}">${text}</span>`;
+        }
+        // Duplicate row for seamless infinite CSS scroll
+        html += `<div class="ticker-row ${dir}">${rowContent}${rowContent}</div>`;
+      }
+      rowsEl.innerHTML = html;
+
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+        sessionStorage.setItem("kc_loader_seen", "1");
+      }, 1900);
+    }
+
+    /* =================================================================
+       2. RENDER TAB PANELS (NO PAGE RELOADS)
+    ================================================================== */
+    function renderTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+
+      const titleEl = document.getElementById("panel-title");
+      const countEl = document.getElementById("panel-count");
+      const container = document.getElementById("panel-content");
+
+      if (tab === "offers") {
+        titleEl.textContent = "Live Festive Offers & Combos";
+        countEl.textContent = "3 offers";
+        container.innerHTML = `
+          <div class="info-grid">
+            <div class="info-card">
+              <span class="pill-badge pill-amber" style="width:fit-content;">REFERRAL PROGRAM</span>
+              <h3>Refer &amp; Earn ₹20 OFF</h3>
+              <p>Share the vibe with a friend! When they place an order, you get ₹20 OFF your next keychain or Christmas hamper.</p>
+              <div class="code-copy-box">
+                <span class="mono" style="font-weight:700; color:var(--emerald);">REFER20</span>
+                <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:12px;" id="apply-ref-direct">Apply in Cart</button>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <span class="pill-badge pill-rose" style="width:fit-content;">SECRET SANTA SPECIAL</span>
+              <h3>Gifts Under ₹500</h3>
+              <p>Need an office or college Secret Santa gift? Our Mini Gift (₹299) and Classic Hampers (₹499) come packed and ready to gift.</p>
+              <div class="alert-left rose">Free Delivery unlocked on Classic Hampers (₹499+)!</div>
+            </div>
+
+            <div class="info-card">
+              <span class="pill-badge pill-sky" style="width:fit-content;">YOUR HAMPER, YOUR WAY</span>
+              <h3>Customise It vs. Surprise Box</h3>
+              <p>Choose <strong>Surprise Accessories</strong> at no extra cost for a curated mystery combo, or pick <strong>Customise Exact Pieces (+₹50)</strong>.</p>
+              <div class="alert-left emerald">Mention your vibe or preferred colour when placing the order on WhatsApp!</div>
+            </div>
+          </div>
+        `;
+        const applyBtn = document.getElementById("apply-ref-direct");
+        if (applyBtn) {
+          applyBtn.addEventListener("click", () => {
+            appliedReferral = true;
+            localStorage.setItem("kc_ref_v1", "true");
+            showToast("REFER20 applied! ₹20 OFF ready in Cart.");
+            openCartSheet();
+          });
+        }
+        return;
+      }
+
+      if (tab === "how") {
+        titleEl.textContent = "How to Order in 3 Easy Steps";
+        countEl.textContent = "WhatsApp & Instagram";
+        container.innerHTML = `
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="step-num">1</div>
+              <h3>Choose Your Tier</h3>
+              <p>Pick a Mini Gift (₹299), Classic Hamper (₹499), or Signature Custom Hamper (₹799) + any add-on accessories.</p>
+            </div>
+            <div class="info-card">
+              <div class="step-num">2</div>
+              <h3>Customise or Surprise Box</h3>
+              <p>Select Surprise Accessories (included) or Customise Exact Pieces (+₹50) right inside Quick View.</p>
+            </div>
+            <div class="info-card">
+              <div class="step-num">3</div>
+              <h3>Confirm on WhatsApp / DM</h3>
+              <p>Open your Cart and tap <strong>Order on WhatsApp</strong>—your full itemised list opens automatically for instant confirmation.</p>
+            </div>
+          </div>
+          <div class="info-card" style="margin-bottom:40px;">
+            <div class="alert-left amber">Need help picking a gift? Message us directly and we'll send real-time box photos!</div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+              <button type="button" class="btn-primary" id="how-wa-btn">Order on WhatsApp</button>
+              <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" class="btn-sky">DM @${INSTAGRAM_HANDLE}</a>
+            </div>
+          </div>
+        `;
+        document.getElementById("how-wa-btn").addEventListener("click", () => {
+          openWhatsAppWithMessage("Hi the.keychaincentre! I'd like help picking a Christmas Special Hamper 🎁");
+        });
+        return;
+      }
+
+      const titles = {
+        featured: "Featured Christmas Hampers & Drops",
+        her: "For Her · Hampers & Accessories",
+        him: "For Him · Hampers, Rings & Chains"
+      };
+      const filtered = PRODUCTS.filter(p => p.tabs.includes(tab));
+      titleEl.textContent = titles[tab] || "Catalog";
+      countEl.textContent = `${filtered.length} items`;
+
+      container.innerHTML = `<div class="product-grid">${filtered.map(p => `
+        <article class="product-card">
+          <div class="card-art">
+            <div class="badge-row">
+              <span class="pill-badge pill-${p.badgeType}">${p.badge}</span>
+              <span class="sku-tag">${p.sku}</span>
+            </div>
+            ${getProductArtSVG(p.artType)}
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${p.catLabel}</div>
+            <h3 class="card-title">${p.title}</h3>
+            <p class="card-desc">${p.desc}</p>
+            <div class="price-row">
+              <span class="price-now">${formatINR(p.price)}</span>
+              <span class="price-mrp">${formatINR(p.mrp)}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-secondary" data-qv="${p.id}">Quick View</button>
+              <button type="button" class="btn-primary" data-add="${p.id}">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      `).join("")}</div>`;
+
+      container.querySelectorAll("[data-qv]").forEach(btn => {
+        btn.addEventListener("click", () => openQuickView(btn.dataset.qv));
+      });
+      container.querySelectorAll("[data-add]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          addToCart(btn.dataset.add, "surprise", "");
+          showToast("Added to cart!");
+        });
+      });
+    }
+
+    /* =================================================================
+       3. CART LOGIC
+    ================================================================== */
+    function addToCart(productId, mode = "surprise", note = "") {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(i => i.id === productId && i.mode === mode && i.note === note);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          sku: product.sku,
+          title: product.title,
+          basePrice: product.price,
+          mode,
+          note,
+          qty: 1
+        });
+      }
+      saveCart();
+    }
+
+    /* =================================================================
+       4. SLIDE-UP BOTTOM SHEET HELPERS
+    ================================================================== */
+    const backdrop = document.getElementById("sheet-backdrop");
+    const sheetTitle = document.getElementById("sheet-title");
+    const sheetBody = document.getElementById("sheet-body");
+
+    function openSheet(title, html) {
+      sheetTitle.textContent = title;
+      sheetBody.innerHTML = html;
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSheet() {
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    backdrop.addEventListener("click", e => {
+      if (e.target === backdrop) closeSheet();
+    });
+    document.getElementById("sheet-close").addEventListener("click", closeSheet);
+
+    /* Quick-View Bottom Sheet */
+    function openQuickView(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      let selectedMode = "surprise";
+
+      openSheet("Quick View", `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="pill-badge pill-${p.badgeType}">${p.badge}</span>
+          <span class="sku-tag">${p.sku}</span>
+        </div>
+        <div style="background:var(--bg-inner); border:1px solid var(--border); border-radius:14px; padding:18px; display:flex; justify-content:center;">
+          ${getProductArtSVG(p.artType)}
+        </div>
+        <div>
+          <h4 style="font-family:var(--font-display); font-size:20px; font-weight:800;">${p.title}</h4>
+          <p style="font-size:13px; color:var(--text-secondary); margin-top:4px;">${p.desc}</p>
+        </div>
+        <div class="price-row">
+          <span class="price-now" id="qv-price">${formatINR(p.price)}</span>
+          <span class="price-mrp">${formatINR(p.mrp)}</span>
+        </div>
+        <div class="alert-left ${p.alertType}">${p.alertText}</div>
+
+        <div>
+          <span class="field-label">Hamper Mode</span>
+          <div class="mode-grid">
+            <button type="button" class="mode-option selected" data-mode="surprise">
+              <strong>Surprise Accessories</strong>
+              <span>Included · Curated vibe</span>
+            </button>
+            <button type="button" class="mode-option" data-mode="custom">
+              <strong>Customise Exact Pieces</strong>
+              <span>+${formatINR(CUSTOMISE_FEE)} · Your pick</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="qv-note">Preferred colour / character / note (optional)</label>
+          <input id="qv-note" type="text" class="text-input" placeholder="e.g., Gold hoops + anime keychain" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px;">
+          <button type="button" class="btn-primary" id="qv-add-btn">Add to Cart</button>
+          <button type="button" class="btn-secondary" id="qv-wa-btn">Order on WhatsApp</button>
+        </div>
+      `);
+
+      const priceEl = document.getElementById("qv-price");
+      sheetBody.querySelectorAll(".mode-option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          sheetBody.querySelectorAll(".mode-option").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedMode = btn.dataset.mode;
+          const total = p.price + (selectedMode === "custom" ? CUSTOMISE_FEE : 0);
+          priceEl.textContent = formatINR(total);
+        });
+      });
+
+      document.getElementById("qv-add-btn").addEventListener("click", () => {
+        const note = document.getElementById("qv-note").value.trim();
+        addToCart(p.id, selectedMode, note);
+        closeSheet();
+        showToast("Added to cart!");
+      });
+
+      document.getElementById("qv-wa-btn").addEventListener("click", () => {
+        const note = document.getElementById("qv-note").value.trim();
+        const total = p.price + (selectedMode === "custom" ? CUSTOMISE_FEE : 0);
+        const modeLabel = selectedMode === "custom" ? "Customise Exact Pieces (+₹50)" : "Surprise Accessories";
+        const msg =
+          `Hi the.keychaincentre! I want to order:\n\n` +
+          `• ${p.title} (${p.sku})\n` +
+          `• Mode: ${modeLabel}\n` +
+          (note ? `• Note: ${note}\n` : "") +
+          `• Price: ${formatINR(total)}\n\nPlease confirm availability! 🎁`;
+        openWhatsAppWithMessage(msg);
+      });
+    }
+
+    /* Cart & WhatsApp Checkout Bottom Sheet */
+    function openCartSheet() {
+      if (cart.length === 0) {
+        openSheet("Your Cart", `
+          <div style="text-align:center; padding:26px 10px;">
+            <div style="font-size:34px; margin-bottom:8px;">🛍️</div>
+            <h4 style="font-family:var(--font-display); font-size:17px;">Your cart is empty</h4>
+            <p style="font-size:13px; color:var(--text-secondary); margin:6px 0 18px;">
+              Add a Christmas hamper or accessory to check out on WhatsApp.
+            </p>
+            <button type="button" class="btn-primary" id="empty-browse">Browse Hampers</button>
+          </div>
+        `);
+        document.getElementById("empty-browse").addEventListener("click", closeSheet);
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => {
+        const unit = item.basePrice + (item.mode === "custom" ? CUSTOMISE_FEE : 0);
+        return sum + unit * item.qty;
+      }, 0);
+      const discount = appliedReferral ? REFERRAL_DISCOUNT : 0;
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const shipping = afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const grandTotal = afterDiscount + shipping;
+
+      const itemsHtml = cart.map((item, idx) => {
+        const unit = item.basePrice + (item.mode === "custom" ? CUSTOMISE_FEE : 0);
+        const modeText = item.mode === "custom" ? "Custom (+₹50)" : "Surprise Box";
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-meta mono">${item.sku} · ${modeText} · ${formatINR(unit)}</div>
+              ${item.note ? `<div class="cart-item-meta">Note: ${item.note}</div>` : ""}
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" data-dec="${idx}">-</button>
+              <span class="mono" style="min-width:18px; text-align:center; font-weight:700;">${item.qty}</span>
+              <button type="button" class="qty-btn" data-inc="${idx}">+</button>
+              <button type="button" class="qty-btn" style="color:var(--rose);" data-rem="${idx}" title="Remove">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      openSheet(`Your Cart (${cart.reduce((s, i) => s + i.qty, 0)})`, `
+        ${itemsHtml}
+
+        <div style="display:flex; gap:8px;">
+          <input id="ref-input" type="text" class="text-input mono" placeholder="Referral code (REFER20)" value="${appliedReferral ? REFERRAL_CODE : ""}" />
+          <button type="button" class="btn-secondary" id="ref-apply-btn" style="white-space:nowrap;">${appliedReferral ? "Applied ✓" : "Apply"}</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="field-label" for="cust-name">Your Name</label>
+            <input id="cust-name" type="text" class="text-input" placeholder="e.g., Riya" />
+          </div>
+          <div>
+            <label class="field-label" for="cust-city">City / Area</label>
+            <input id="cust-city" type="text" class="text-input" placeholder="e.g., Mumbai" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="cust-ig">Instagram Handle (optional)</label>
+          <input id="cust-ig" type="text" class="text-input" placeholder="@yourhandle" />
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>Subtotal</span><span class="mono">${formatINR(subtotal)}</span></div>
+          ${appliedReferral ? `<div class="summary-row" style="color:var(--emerald);"><span>Referral (${REFERRAL_CODE})</span><span class="mono">-${formatINR(discount)}</span></div>` : ""}
+          <div class="summary-row">
+            <span>Shipping ${shipping === 0 ? "(Free ₹499+)" : ""}</span>
+            <span class="mono">${shipping === 0 ? "FREE" : formatINR(shipping)}</span>
+          </div>
+          <div class="summary-row total"><span>Grand Total</span><span class="mono">${formatINR(grandTotal)}</span></div>
+        </div>
+
+        <button type="button" class="btn-primary" id="checkout-wa-btn" style="width:100%; padding:13px;">
+          Order on WhatsApp · ${formatINR(grandTotal)}
+        </button>
+        <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" class="btn-sky" style="width:100%;">
+          Open Instagram DM (@${INSTAGRAM_HANDLE})
+        </a>
+      `);
+
+      sheetBody.querySelectorAll("[data-inc]").forEach(b => {
+        b.addEventListener("click", () => { cart[b.dataset.inc].qty += 1; saveCart(); openCartSheet(); });
+      });
+      sheetBody.querySelectorAll("[data-dec]").forEach(b => {
+        b.addEventListener("click", () => {
+          const i = Number(b.dataset.dec);
+          if (cart[i].qty > 1) cart[i].qty -= 1; else cart.splice(i, 1);
+          saveCart();
+          openCartSheet();
+        });
+      });
+      sheetBody.querySelectorAll("[data-rem]").forEach(b => {
+        b.addEventListener("click", () => { cart.splice(Number(b.dataset.rem), 1); saveCart(); openCartSheet(); });
+      });
+
+      document.getElementById("ref-apply-btn").addEventListener("click", () => {
+        const val = document.getElementById("ref-input").value.trim().toUpperCase();
+        if (val === REFERRAL_CODE) {
+          appliedReferral = true;
+          localStorage.setItem("kc_ref_v1", "true");
+          showToast("REFER20 applied! ₹20 OFF unlocked.");
+        } else {
+          appliedReferral = false;
+          localStorage.removeItem("kc_ref_v1");
+          showToast("Use code REFER20 for ₹20 OFF.");
+        }
+        openCartSheet();
+      });
+
+      document.getElementById("checkout-wa-btn").addEventListener("click", () => {
+        const name = document.getElementById("cust-name").value.trim() || "Customer";
+        const city = document.getElementById("cust-city").value.trim() || "Not specified";
+        const ig = document.getElementById("cust-ig").value.trim();
+
+        const lines = cart.map(item => {
+          const unit = item.basePrice + (item.mode === "custom" ? CUSTOMISE_FEE : 0);
+          const modeLabel = item.mode === "custom" ? "Custom (+₹50)" : "Surprise Box";
+          return `• ${item.title} (${item.sku}) x${item.qty} — ${modeLabel} = ${formatINR(unit * item.qty)}${item.note ? ` [Note: ${item.note}]` : ""}`;
+        }).join("\n");
+
+        const msg =
+          `Hi the.keychaincentre! I'd like to place an order 🎄🎁\n\n` +
+          `${lines}\n\n` +
+          `Subtotal: ${formatINR(subtotal)}\n` +
+          (appliedReferral ? `Referral (${REFERRAL_CODE}): -${formatINR(discount)}\n` : "") +
+          `Shipping: ${shipping === 0 ? "FREE" : formatINR(shipping)}\n` +
+          `Total: ${formatINR(grandTotal)}\n\n` +
+          `Name: ${name}\nCity: ${city}` +
+          (ig ? `\nInstagram: ${ig}` : "");
+
+        openWhatsAppWithMessage(msg);
+      });
+    }
+
+    /* Announcements Bottom Sheet (Bell Icon) */
+    function openAnnouncementsSheet() {
+      openSheet("Store Announcements", `
+        <div class="alert-left emerald">
+          <strong>🎄 Christmas Special Hampers Live!</strong><br />
+          We're back &amp; taking orders for Men's &amp; Women's hampers starting at ₹299.
+        </div>
+        <div class="alert-left amber">
+          <strong>🎁 Refer &amp; Earn ₹20 OFF</strong><br />
+          Use referral code <span class="mono" style="font-weight:700;">REFER20</span> inside your cart for an instant ₹20 discount.
+        </div>
+        <div class="alert-left rose">
+          <strong>⚡ Free Delivery Threshold</strong><br />
+          All hampers worth ₹499 or more unlock FREE shipping across India.
+        </div>
+        <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" class="btn-sky" style="width:100%;">
+          Follow @${INSTAGRAM_HANDLE} for Updates
+        </a>
+      `);
+    }
+
+    /* =================================================================
+       5. BOOTSTRAP ON LOAD
+    ================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      // Mount inline KC SVG logos
+      document.getElementById("loader-logo-slot").innerHTML = getKCLogoSVG(92);
+      document.getElementById("header-logo-slot").innerHTML = getKCLogoSVG(38);
+      document.getElementById("hero-logo-slot").innerHTML = getKCLogoSVG(84);
+      document.getElementById("footer-logo-slot").innerHTML = getKCLogoSVG(52);
+
+      // Sync Instagram links from config
+      document.getElementById("header-insta-link").href = INSTAGRAM_URL;
+      document.getElementById("hero-insta-link").href = INSTAGRAM_URL;
+      document.getElementById("footer-insta-link").href = INSTAGRAM_URL;
+
+      // Tab listeners
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => renderTab(btn.dataset.tab));
+      });
+
+      // Header & CTA listeners
+      document.getElementById("cart-btn").addEventListener("click", openCartSheet);
+      document.getElementById("bell-btn").addEventListener("click", openAnnouncementsSheet);
+      document.getElementById("hero-shop-btn").addEventListener("click", () => {
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("hero-wa-btn").addEventListener("click", () => {
+        openWhatsAppWithMessage("Hi the.keychaincentre! I saw your Christmas Special Hampers and want to order 🎁");
+      });
+      document.getElementById("footer-wa-btn").addEventListener("click", () => {
+        openWhatsAppWithMessage("Hi the.keychaincentre! I'd like to enquire about a hamper order 🎄");
+      });
+
+      updateCartBadge();
+      renderTab("featured");
+      initLoader();
+    });
+  </script>
+</body>
+</html>
