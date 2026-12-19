@@ -2,7 +2,7 @@
 // STOREFRONT APPLICATION LOGIC
 // =========================================================================
 const CFG = window.STORE_CONFIG;
-let characterStock = [...window.CHARACTER_KEYCHAINS];
+let characterStock = CFG.CHARACTER_SHEET_CSV_URL ? [] : [...window.CHARACTER_KEYCHAINS_FALLBACK];
 let cart = [];
 let activeProduct = null;
 let selectedMode = "Surprise Box";
@@ -10,7 +10,51 @@ let selectedAccessories = [];
 let promoApplied = false;
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Wire social & community links
+  applyCampaignConfig();
+  wireSocialLinks();
+  buildTickerBg();
+  renderAll();
+  loadCharacterStockFromSheet(true);
+
+  setTimeout(() => {
+    const loader = document.getElementById("loader-overlay");
+    if (loader) loader.classList.add("hidden");
+  }, 1500);
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+});
+
+function applyCampaignConfig() {
+  const c = CFG.CAMPAIGN;
+  if (!c) return;
+  const tabBtn = document.getElementById("tab-hampers-btn");
+  if (tabBtn) tabBtn.textContent = c.tabLabel;
+  const title = document.getElementById("campaign-title");
+  if (title) title.textContent = c.title;
+  const sub = document.getElementById("campaign-subtitle");
+  if (sub) sub.textContent = c.subtitle;
+  const alertEl = document.getElementById("campaign-alert");
+  if (alertEl) alertEl.innerHTML = c.alertText;
+  const badge = document.getElementById("campaign-badge");
+  if (badge) badge.textContent = c.badge;
+  const hdrStatus = document.getElementById("hdr-status");
+  if (hdrStatus) hdrStatus.textContent = c.headerStatus;
+
+  const track = document.getElementById("marquee-track");
+  if (track && Array.isArray(c.marqueeItems)) {
+    const doubled = [...c.marqueeItems, ...c.marqueeItems];
+    track.innerHTML = doubled.map(t => `<span>${escapeHTML(t)}</span>`).join("");
+  }
+}
+
+function wireSocialLinks() {
   ["hdr-insta", "soc-insta", "ftr-insta"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.href = CFG.INSTAGRAM_URL;
@@ -23,32 +67,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const el = document.getElementById(id);
     if (el) el.href = CFG.WHATSAPP_COMMUNITY_URL;
   });
-
-  buildTickerBg();
-  renderAll();
-  loadCharacterStockFromSheet(true);
-
-  setTimeout(() => {
-    const loader = document.getElementById("loader-overlay");
-    if (loader) loader.classList.add("hidden");
-  }, 1500);
-
-  // Tab switching (no page reload)
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
-    });
-  });
-});
+}
 
 function buildTickerBg() {
   const items = [
-    "RESIN KEYCHAIN · ₹199", "XMAS HAMPER · ₹499", "REFER20 · -₹20", "MINI GIFT · ₹299",
-    "CHARACTER DROP · LIVE", "FREE ADD-ON GIFT", "SIGNATURE · ₹799", "PRE-BOOK · 20 DEC",
-    "BULK ORDERS OPEN", "FREE SHIP · ₹499+"
+    "RESIN KEYCHAIN · ₹199", "SPECIAL HAMPER · ₹499", "REFER20 · -₹20", "MINI GIFT · ₹299",
+    "CHARACTER DROP · LIVE", "SIGNATURE · ₹799", "BULK ORDERS OPEN", "FREE SHIP · ₹499+"
   ];
   const bg = document.getElementById("ticker-bg");
   if (!bg) return;
@@ -58,7 +82,7 @@ function buildTickerBg() {
     let html = "";
     for (let k = 0; k < 2; k++) {
       items.forEach((txt, i) => {
-        const cls = (i + r) % 2 === 0 ? "green" : "blue";
+        const cls = (i + r) % 2 === 0 ? "gold" : "pearl";
         html += `<span class="ticker-pill ${cls}">${txt}</span>`;
       });
     }
@@ -67,41 +91,60 @@ function buildTickerBg() {
   }
 }
 
+function escapeHTML(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function renderAll() {
-  document.getElementById("grid-christmas").innerHTML = window.CHRISTMAS_HAMPERS.map(cardHTML).join("");
   document.getElementById("grid-resin").innerHTML = window.RESIN_KEYCHAINS.map(cardHTML).join("");
-  document.getElementById("grid-character").innerHTML = characterStock.map(charCardHTML).join("");
+  document.getElementById("grid-hampers").innerHTML = window.SPECIAL_HAMPERS.map(cardHTML).join("");
+
+  const charGrid = document.getElementById("grid-character");
+  const noteEl = document.getElementById("char-count-note");
+  if (!characterStock.length) {
+    charGrid.innerHTML = `<div class="empty-state">No character keychains listed right now. Add rows to your Google Sheet and click <strong>↻ Sync Live Sheet</strong>.</div>`;
+    if (noteEl) noteEl.textContent = "0 items currently listed";
+  } else {
+    charGrid.innerHTML = characterStock.map(charCardHTML).join("");
+    if (noteEl) noteEl.textContent = `${characterStock.length} item${characterStock.length === 1 ? "" : "s"} synced`;
+  }
+
   document.getElementById("grid-accessories").innerHTML = window.ACCESSORIES.map(a => `
     <div class="card">
       <div class="card-media">
-        <img src="${a.image}" alt="${a.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-        <div class="media-fallback" style="display:none;"><span class="emoji">${a.emoji}</span><span>Add ${a.image}</span></div>
-        <span class="badge-top badge-sky">${a.note}</span>
+        <img src="${escapeHTML(a.image)}" alt="${escapeHTML(a.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="media-fallback" style="display:none;"><span class="emoji">${a.emoji}</span><span>Add <code>${escapeHTML(a.image)}</code></span></div>
+        <span class="badge-top badge-gold">${escapeHTML(a.note)}</span>
       </div>
       <div class="card-body">
-        <div class="card-title">${a.name}</div>
-        <div class="card-desc">Available as customisable picks inside any Christmas or regular hamper.</div>
-        <button class="btn btn-ghost" onclick="document.querySelector('[data-tab=christmas]').click()">Choose in Hamper →</button>
+        <div class="card-title">${escapeHTML(a.name)}</div>
+        <div class="card-desc">Available as customisable picks inside any Special Hamper.</div>
+        <button class="btn btn-ghost" onclick="document.querySelector('[data-tab=hampers]').click()">Choose in Hamper →</button>
       </div>
     </div>
   `).join("");
 }
 
 function cardHTML(p) {
+  const safeJson = JSON.stringify(p).replace(/'/g, "&#39;");
   return `
     <div class="card">
       <div class="card-media">
-        <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-        <div class="media-fallback" style="display:none;"><span class="emoji">${p.emoji}</span><span>Put photo at <code>${p.image}</code></span></div>
-        <span class="badge-top ${p.badgeClass}">${p.badge}</span>
+        <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="media-fallback" style="display:none;"><span class="emoji">${p.emoji}</span><span>Put photo at <code>${escapeHTML(p.image)}</code></span></div>
+        <span class="badge-top ${p.badgeClass}">${escapeHTML(p.badge)}</span>
       </div>
       <div class="card-body">
-        <div class="card-sku mono">${p.sku}</div>
-        <div class="card-title">${p.name}</div>
-        <div class="card-desc">${p.desc}</div>
+        <div class="card-sku mono">${escapeHTML(p.sku)}</div>
+        <div class="card-title">${escapeHTML(p.name)}</div>
+        <div class="card-desc">${escapeHTML(p.desc)}</div>
         <div class="card-foot">
           <div class="price mono">₹${p.price}${p.mrp ? `<small>₹${p.mrp}</small>` : ""}</div>
-          <button class="btn btn-primary" onclick='openQV(${JSON.stringify(p)})'>Select</button>
+          <button class="btn btn-primary" onclick='openQV(${safeJson})'>Select</button>
         </div>
       </div>
     </div>
@@ -111,22 +154,23 @@ function cardHTML(p) {
 function charCardHTML(p) {
   const isSoldOut = String(p.status).toUpperCase().includes("SOLD");
   const isLow = String(p.status).toUpperCase().includes("LOW");
-  const badgeCls = isSoldOut ? "badge-rose" : isLow ? "badge-amber" : "badge-emerald";
+  const badgeCls = isSoldOut ? "badge-rose" : isLow ? "badge-gold" : "badge-emerald";
+  const safeJson = JSON.stringify(p).replace(/'/g, "&#39;");
   return `
     <div class="card ${isSoldOut ? "sold-out" : ""}">
       <div class="card-media">
-        <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-        <div class="media-fallback" style="display:none;"><span class="emoji">${p.emoji || "🧸"}</span><span>Put photo at <code>${p.image}</code></span></div>
-        <span class="badge-top ${badgeCls}">${p.status}</span>
-        ${isSoldOut ? `<div class="sold-out-cross"></div><div class="sold-out-strip">SOLD OUT</div>` : ""}
+        <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="media-fallback" style="display:none;"><span class="emoji">${p.emoji || "🧸"}</span><span>Put photo at <code>${escapeHTML(p.image)}</code></span></div>
+        <span class="badge-top ${badgeCls}">${escapeHTML(p.status)}</span>
+        ${isSoldOut ? `<div class="sold-out-strip">SOLD OUT</div>` : ""}
       </div>
       <div class="card-body">
-        <div class="card-sku mono">${p.sku} · ${p.category}</div>
-        <div class="card-title">${p.name}</div>
-        <div class="card-desc">${p.desc || ""}</div>
+        <div class="card-sku mono">${escapeHTML(p.sku)} · ${escapeHTML(p.category)}</div>
+        <div class="card-title">${escapeHTML(p.name)}</div>
+        <div class="card-desc">${escapeHTML(p.desc || "")}</div>
         <div class="card-foot">
           <div class="price mono">₹${p.price}</div>
-          <button class="btn btn-primary" ${isSoldOut ? "disabled" : ""} onclick='openQV(${JSON.stringify(p)})'>
+          <button class="btn btn-primary" ${isSoldOut ? "disabled" : ""} onclick='openQV(${safeJson})'>
             ${isSoldOut ? "Sold Out" : "Add"}
           </button>
         </div>
@@ -135,49 +179,72 @@ function charCardHTML(p) {
   `;
 }
 
-function toggleSoldOutDemo() {
-  characterStock[0].status = characterStock[0].status === "SOLD OUT" ? "IN STOCK" : "SOLD OUT";
-  renderAll();
+// Proper RFC-4180 CSV parser (handles quoted commas & CRLF line endings)
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') { cell += '"'; i++; }
+      else if (ch === '"') { inQuotes = false; }
+      else { cell += ch; }
+    } else {
+      if (ch === '"') { inQuotes = true; }
+      else if (ch === ',') { row.push(cell.trim()); cell = ""; }
+      else if (ch === '\r' && next === '\n') { row.push(cell.trim()); rows.push(row); row = []; cell = ""; i++; }
+      else if (ch === '\n' || ch === '\r') { row.push(cell.trim()); rows.push(row); row = []; cell = ""; }
+      else { cell += ch; }
+    }
+  }
+  if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+  return rows;
 }
 
+// Live Google Sheets CSV sync — always replaces characterStock (even when rows are deleted!)
 async function loadCharacterStockFromSheet(silent = false) {
   const statusEl = document.getElementById("sheet-status");
   if (!CFG.CHARACTER_SHEET_CSV_URL) {
-    if (!silent) statusEl.textContent = "Add your published Google Sheet CSV URL in js/config.js to sync live.";
+    if (!silent) statusEl.textContent = "Paste your published Google Sheet CSV URL in js/config.js to sync live.";
     return;
   }
   try {
-    statusEl.textContent = "Syncing live stock from Excel / Google Sheet...";
+    statusEl.textContent = "Syncing live stock from Google Sheet...";
     const sep = CFG.CHARACTER_SHEET_CSV_URL.includes("?") ? "&" : "?";
-    const res = await fetch(CFG.CHARACTER_SHEET_CSV_URL + sep + "t=" + Date.now());
+    const url = CFG.CHARACTER_SHEET_CSV_URL + sep + "cb=" + Date.now();
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
     const text = await res.text();
-    const rows = text.trim().split("\n").map(r => r.split(",").map(c => c.replace(/^"|"$/g, "").trim()));
-    if (rows.length > 1) {
-      const parsed = [];
-      for (let i = 1; i < rows.length; i++) {
-        const [sku, name, category, price, status, image, desc] = rows[i];
-        if (!name) continue;
-        parsed.push({
-          id: sku || "CHR-" + i,
-          sku: sku || "CHR-" + i,
-          name,
-          category: category || "Character",
-          price: Number(price) || 149,
-          status: (status || "IN STOCK").toUpperCase(),
-          image: image || "images/chr-anime.jpg",
-          emoji: "🧸",
-          desc: desc || "",
-          isHamper: false
-        });
-      }
-      if (parsed.length) {
-        characterStock = parsed;
-        renderAll();
-        statusEl.textContent = `Synced ${parsed.length} character keychains live from Google Sheets.`;
-      }
+    const rows = parseCSV(text);
+
+    const parsed = [];
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r || r.every(c => !c)) continue;
+      const [sku, name, category, price, status, image, desc] = r;
+      if (!name) continue;
+      parsed.push({
+        id: sku || "CHR-" + i,
+        sku: sku || "CHR-" + i,
+        name,
+        category: category || "Character",
+        price: Number(String(price || "").replace(/[^\d.]/g, "")) || 149,
+        status: (status || "IN STOCK").toUpperCase(),
+        image: image || "images/chr-anime.jpg",
+        emoji: "🧸",
+        desc: desc || "",
+        isHamper: false
+      });
     }
+
+    // Always replace array so DELETED rows in the Sheet disappear from the website
+    characterStock = parsed;
+    renderAll();
+    const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    statusEl.textContent = `Live Sheet synced at ${timeStr} (${parsed.length} items). Deleted rows may take 1–5 min to clear on Google's CSV cache.`;
   } catch (err) {
-    statusEl.textContent = "Could not load CSV URL (showing fallback stock). Check Sheet publish settings.";
+    statusEl.textContent = "Could not sync Google Sheet CSV. Check Publish to web settings in Google Sheets.";
   }
 }
 
@@ -203,8 +270,8 @@ function openQV(product) {
     document.getElementById("qv-acc-picker-wrap").style.display = "none";
     document.getElementById("qv-acc-picker").innerHTML = window.ACCESSORIES.map(a => `
       <div class="acc-chip" onclick="toggleAcc(this, '${a.name.replace(/'/g, "")}')">
-        <img src="${a.image}" alt="" onerror="this.style.visibility='hidden'" />
-        <span>${a.name.split(" (")[0]}</span>
+        <img src="${escapeHTML(a.image)}" alt="" onerror="this.style.visibility='hidden'" />
+        <span>${escapeHTML(a.name.split(" (")[0])}</span>
       </div>
     `).join("");
   } else {
@@ -302,9 +369,9 @@ function renderCart() {
   container.innerHTML = cart.map((item, idx) => `
     <div class="cart-item">
       <div style="flex:1;">
-        <div style="font-size:13px;font-weight:700;">${item.name}</div>
-        ${item.details ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">${item.details}</div>` : ""}
-        <div class="mono" style="font-size:12px;color:var(--amber);margin-top:3px;">₹${item.price * item.qty}</div>
+        <div style="font-size:13px;font-weight:700;">${escapeHTML(item.name)}</div>
+        ${item.details ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">${escapeHTML(item.details)}</div>` : ""}
+        <div class="mono" style="font-size:12px;color:var(--gold-light);margin-top:3px;">₹${item.price * item.qty}</div>
       </div>
       <div class="qty-ctrl">
         <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
@@ -323,7 +390,7 @@ function renderCart() {
     <div class="summary-row"><span>Subtotal</span><span class="mono">₹${subtotal}</span></div>
     ${discount ? `<div class="summary-row" style="color:var(--emerald);"><span>Referral (${CFG.REFERRAL_CODE})</span><span class="mono">-₹${discount}</span></div>` : ""}
     <div class="summary-row"><span>Shipping ${shipping === 0 ? "(Free ₹499+)" : ""}</span><span class="mono">${shipping === 0 ? "FREE" : "₹" + shipping}</span></div>
-    <div class="summary-row total"><span>Total</span><span class="mono" style="color:var(--amber);">₹${grandTotal}</span></div>
+    <div class="summary-row total"><span>Total</span><span class="mono" style="color:var(--gold-light);">₹${grandTotal}</span></div>
   `;
 }
 
@@ -349,6 +416,6 @@ function checkoutWhatsApp() {
 }
 
 function orderBulkWhatsApp() {
-  const msg = "Hi *the.keychaincentre*! I'd like to inquire about *Bulk Orders* for Resin Photo Keychains / Christmas Hampers.";
+  const msg = "Hi *the.keychaincentre*! I'd like to inquire about *Bulk Orders* for Keychains / Special Hampers.";
   window.open(`https://wa.me/${CFG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 }
