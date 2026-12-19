@@ -17,16 +17,18 @@
     <div class="loader-vignette"></div>
     <div class="loader-card">
       <div class="loader-logo-wrap">
-        <svg viewBox="0 0 100 100" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50" cy="50" r="46" fill="#0B132B" stroke="#F59E0B" stroke-width="3"/>
-          <path d="M36 33 L42 22 L50 29 L58 22 L64 33 Z" fill="#F59E0B"/>
-          <text x="50" y="61" text-anchor="middle" fill="#F59E0B" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="30">KC</text>
-          <text x="50" y="76" text-anchor="middle" fill="#E2E8F0" font-family="Space Grotesk, sans-serif" font-size="6.8">the.keychaincentre</text>
+        <img src="images/logo.png" alt="the.keychaincentre logo" class="logo-img-loader"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <svg viewBox="0 0 100 100" width="76" height="76" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="#09090B" stroke="#D4AF37" stroke-width="3"/>
+          <path d="M36 33 L42 22 L50 29 L58 22 L64 33 Z" fill="#D4AF37"/>
+          <text x="50" y="61" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="30">KC</text>
+          <text x="50" y="76" text-anchor="middle" fill="#E5E5E5" font-family="Space Grotesk, sans-serif" font-size="6.8">the.keychaincentre</text>
         </svg>
       </div>
       <div class="bars"><span></span><span></span><span></span><span></span></div>
       <div class="heading" style="font-size:20px;font-weight:800;">
-        the.<span style="color:var(--emerald);">keychaincentre</span>
+        the.<span style="color:var(--gold);">keychaincentre</span>
       </div>
       <div class="tagline" style="font-size:12px;color:var(--muted);">Small Things. Big Vibes. · Loading Storefront</div>
     </div>
@@ -36,18 +38,22 @@
   <header>
     <div class="header-inner">
       <a href="#" class="brand">
-        <svg viewBox="0 0 100 100" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50" cy="50" r="46" fill="#0F172A" stroke="#F59E0B" stroke-width="4"/>
-          <path d="M36 33 L42 22 L50 29 L58 22 L64 33 Z" fill="#F59E0B"/>
-          <text x="50" y="63" text-anchor="middle" fill="#F59E0B" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="32">KC</text>
-        </svg>
+        <div class="header-logo-wrap">
+          <img src="images/logo.png" alt="KC logo" class="logo-img-header"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <svg viewBox="0 0 100 100" width="38" height="38" style="display:none;" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" fill="#141417" stroke="#D4AF37" stroke-width="4"/>
+            <path d="M36 33 L42 22 L50 29 L58 22 L64 33 Z" fill="#D4AF37"/>
+            <text x="50" y="63" text-anchor="middle" fill="#D4AF37" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="32">KC</text>
+          </svg>
+        </div>
         <div>
           <div class="brand-title heading">the.<span>keychaincentre</span></div>
           <div class="brand-sub tagline">Small Things. Big Vibes.</div>
         </div>
       </a>
       <div class="header-actions">
-        <span class="status-pill"><span class="status-dot"></span> Pre-Booking Open</span>
+        <span class="status-pill"><span class="status-dot"></span> <span id="hdr-status">Orders Open</span></span>
         <a id="hdr-insta" class="icon-btn" target="_blank" rel="noopener">IG</a>
         <a id="hdr-fb" class="icon-btn" target="_blank" rel="noopener">FB</a>
         <a id="hdr-wa-comm" class="icon-btn" target="_blank" rel="noopener">Community</a>
@@ -60,20 +66,7 @@
 
   <!-- 3. HORIZONTAL MARQUEE -->
   <div class="marquee">
-    <div class="marquee-track">
-      <span>🎄 CHRISTMAS SPECIAL HAMPER · SEPARATE LIMITED EDITION</span>
-      <span>🔑 ONLY RESIN KEYCHAINS · PRE-BOOKING OPEN (20 DEC)</span>
-      <span>🎁 FREE SURPRISE ADD-ON WITH EVERY PHOTO KEYCHAIN</span>
-      <span>💸 USE CODE REFER20 FOR ₹20 OFF</span>
-      <span>🚚 FREE DELIVERY ON ORDERS ₹499+</span>
-      <span>📦 BULK ORDERS AVAILABLE — DM / WHATSAPP</span>
-      <span>🎄 CHRISTMAS SPECIAL HAMPER · SEPARATE LIMITED EDITION</span>
-      <span>🔑 ONLY RESIN KEYCHAINS · PRE-BOOKING OPEN (20 DEC)</span>
-      <span>🎁 FREE SURPRISE ADD-ON WITH EVERY PHOTO KEYCHAIN</span>
-      <span>💸 USE CODE REFER20 FOR ₹20 OFF</span>
-      <span>🚚 FREE DELIVERY ON ORDERS ₹499+</span>
-      <span>📦 BULK ORDERS AVAILABLE — DM / WHATSAPP</span>
-    </div>
+    <div class="marquee-track" id="marquee-track"></div>
   </div>
 
   <!-- 4. MAIN CONTENT -->
@@ -98,8 +91,8 @@
       <div class="kpi-card">
         <div class="kpi-icon">🎁</div>
         <div>
-          <div class="kpi-label">Free Bonus</div>
-          <div class="kpi-value">Surprise Add-On</div>
+          <div class="kpi-label">Gifting Options</div>
+          <div class="kpi-value">Custom or Surprise</div>
         </div>
       </div>
       <div class="kpi-card">
@@ -113,70 +106,67 @@
 
     <!-- Tab Bar -->
     <nav class="tab-bar" role="tablist">
-      <button class="tab-btn xmas active" data-tab="christmas">🎄 Christmas Special Hamper</button>
-      <button class="tab-btn" data-tab="resin">🔑 Only Resin Keychain</button>
-      <button class="tab-btn" data-tab="character">🧸 Character Keychains (Live Stock)</button>
+      <button class="tab-btn active" data-tab="keychains">🔑 Resin &amp; Character Keychains</button>
+      <button class="tab-btn festive" data-tab="hampers" id="tab-hampers-btn">🎁 Special Hampers</button>
       <button class="tab-btn" data-tab="accessories">💍 Accessories Gallery</button>
       <button class="tab-btn" data-tab="community">🔗 Offers &amp; Community</button>
     </nav>
 
-    <!-- PANEL 1: CHRISTMAS SPECIAL HAMPER -->
-    <section class="panel active" id="panel-christmas">
+    <!-- PANEL 1: RESIN (FIRST) + CHARACTER KEYCHAINS (LIVE EXCEL/SHEET) -->
+    <section class="panel active" id="panel-keychains">
       <div class="section-header">
         <div>
-          <h2 class="heading">Christmas Special Hampers</h2>
-          <p>Limited festive edition — kept separate from regular orders. Pick your accessories or keep it a surprise.</p>
-        </div>
-      </div>
-      <div class="alert-strip rose">
-        <span><strong>Limited Edition:</strong> Christmas &amp; New Year Special Hampers include a hero keychain + curated accessories in a sleek black &amp; gold box.</span>
-        <span class="mono" style="color:#fda4af;font-weight:700;">LIMITED SLOTS</span>
-      </div>
-      <div class="grid" id="grid-christmas"></div>
-    </section>
-
-    <!-- PANEL 2: ONLY RESIN KEYCHAIN -->
-    <section class="panel" id="panel-resin">
-      <div class="section-header">
-        <div>
-          <h2 class="heading">Only Resin Keychains (Regular Order)</h2>
-          <p>Custom photo/name resin keychains with optional FREE mini surprise add-on.</p>
-        </div>
-      </div>
-      <div class="alert-strip">
-        <span><strong>Regular Orders Start 20 Dec:</strong> Pre-booking is open now! Every photo keychain includes a free mini add-on (pick or surprise).</span>
-      </div>
-      <div class="grid" id="grid-resin"></div>
-    </section>
-
-    <!-- PANEL 3: CHARACTER KEYCHAINS (LIVE SHEET SYNC) -->
-    <section class="panel" id="panel-character">
-      <div class="section-header">
-        <div>
-          <h2 class="heading">Character Keychains &amp; Add-Ons</h2>
-          <p>Live inventory synced with Excel / Google Sheets. Items marked <strong style="color:var(--rose);">SOLD OUT</strong> automatically get a red cross strip.</p>
+          <h2 class="heading">Resin &amp; Character Keychains</h2>
+          <p>Custom resin photo keychains first, followed by live character keychain stock from your Google Sheet.</p>
         </div>
         <button class="btn btn-ghost" onclick="loadCharacterStockFromSheet()">↻ Sync Live Sheet</button>
       </div>
-      <div class="alert-strip amber">
-        <span id="sheet-status">Showing built-in sample stock. Paste your published Google Sheet CSV URL in <code class="mono">js/config.js</code> to enable live Excel sync.</span>
-        <button class="btn btn-ghost" onclick="toggleSoldOutDemo()" style="font-size:11px;padding:6px 10px;">Test Sold-Out Strip</button>
+
+      <div class="alert-strip">
+        <span id="sheet-status">Resin keychains are always available. Character keychains sync live from your Google Sheet.</span>
+      </div>
+
+      <h3 class="sub-heading heading">Resin Keychains</h3>
+      <div class="grid" id="grid-resin"></div>
+
+      <div class="section-divider"></div>
+
+      <div class="section-header" style="margin-bottom:12px;">
+        <div>
+          <h3 class="sub-heading heading" style="margin:0;">Character Keychains (Live Stock)</h3>
+          <p id="char-count-note" style="font-size:12px;color:var(--muted);margin-top:2px;"></p>
+        </div>
       </div>
       <div class="grid" id="grid-character"></div>
     </section>
 
-    <!-- PANEL 4: ACCESSORIES GALLERY -->
+    <!-- PANEL 2: REUSABLE SPECIAL HAMPERS (CHRISTMAS / NEW YEAR / VALENTINE'S) -->
+    <section class="panel" id="panel-hampers">
+      <div class="section-header">
+        <div>
+          <h2 class="heading" id="campaign-title">Special Gift Hampers</h2>
+          <p id="campaign-subtitle">Limited festive edition — switch easily for Christmas, New Year or Valentine's Week from js/config.js.</p>
+        </div>
+      </div>
+      <div class="alert-strip rose">
+        <span id="campaign-alert"><strong>Limited Edition:</strong> Curated gift boxes with a hero keychain + accessories in sleek black &amp; gold packaging.</span>
+        <span class="mono" style="color:var(--gold-light);font-weight:700;" id="campaign-badge">LIMITED SLOTS</span>
+      </div>
+      <div class="grid" id="grid-hampers"></div>
+    </section>
+
+    <!-- PANEL 3: ACCESSORIES GALLERY -->
     <section class="panel" id="panel-accessories">
       <div class="section-header">
         <div>
           <h2 class="heading">Accessories Gallery (Customise Your Hamper)</h2>
-          <p>Check out available earrings, necklaces, bracelets, rings &amp; chains before customising your hamper.</p>
+          <p>Browse available earrings, necklaces, bracelets, rings &amp; chains before customising your hamper.</p>
         </div>
       </div>
       <div class="grid" id="grid-accessories"></div>
     </section>
 
-    <!-- PANEL 5: OFFERS, BULK & COMMUNITY -->
+    <!-- PANEL 4: OFFERS, BULK & COMMUNITY -->
     <section class="panel" id="panel-community">
       <div class="section-header">
         <div>
@@ -185,7 +175,7 @@
         </div>
       </div>
       <div class="alert-strip">
-        <span><strong>Referral Offer:</strong> Refer a friend who orders and use code <span class="mono" style="color:var(--amber);font-weight:700;">REFER20</span> in your cart for <strong>₹20 OFF</strong>.</span>
+        <span><strong>Referral Offer:</strong> Refer a friend who orders and use code <span class="mono" style="color:var(--gold-light);font-weight:700;">REFER20</span> in your cart for <strong>₹20 OFF</strong>.</span>
       </div>
       <div class="social-grid">
         <a id="soc-wa-comm" class="social-card" target="_blank" rel="noopener">
@@ -206,7 +196,7 @@
         <a href="javascript:void(0)" onclick="orderBulkWhatsApp()" class="social-card">
           <div style="font-size:22px;">📦</div>
           <div class="heading" style="font-weight:700;">Bulk Orders Inquiry</div>
-          <div style="font-size:12px;color:var(--muted);">College, office, Secret Santa or return gifts — tap to WhatsApp.</div>
+          <div style="font-size:12px;color:var(--muted);">College, office, events or return gifts — tap to WhatsApp.</div>
         </a>
       </div>
     </section>
@@ -244,7 +234,7 @@
               <strong>Surprise Box</strong><br><span style="color:var(--muted);">Included (Free)</span>
             </button>
             <button class="choice-btn" id="opt-custom" onclick="selectMode('Customise It')">
-              <strong>Customise It</strong><br><span style="color:var(--amber);">+₹50 extra</span>
+              <strong>Customise It</strong><br><span style="color:var(--gold-light);">+₹50 extra</span>
             </button>
           </div>
         </div>
@@ -287,13 +277,12 @@
       </div>
 
       <div id="cart-summary"></div>
-      <button class="btn btn-emerald" style="width:100%;padding:13px;font-size:14px;margin-top:12px;" onclick="checkoutWhatsApp()">
+      <button class="btn btn-gold" style="width:100%;padding:13px;font-size:14px;margin-top:12px;" onclick="checkoutWhatsApp()">
         Order on WhatsApp
       </button>
     </div>
   </div>
 
-  <!-- Modular JavaScript (load order matters: config -> products -> app) -->
   <script src="js/config.js"></script>
   <script src="js/products.js"></script>
   <script src="js/app.js"></script>
