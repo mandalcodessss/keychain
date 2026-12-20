@@ -54,8 +54,23 @@
       </a>
       <div class="header-actions">
         <span class="status-pill"><span class="status-dot"></span> <span id="hdr-status">Orders Open</span></span>
-        <a id="hdr-insta" class="icon-btn" target="_blank" rel="noopener">IG</a>
-        <a id="hdr-fb" class="icon-btn" target="_blank" rel="noopener">FB</a>
+        <a id="hdr-insta" class="icon-btn" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a id="hdr-fb" class="icon-btn" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a id="hdr-yt" class="icon-btn" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"></path>
+          </svg>
+        </a>
         <a id="hdr-wa-comm" class="icon-btn" target="_blank" rel="noopener">Community</a>
         <button class="icon-btn cart-btn" onclick="openCart()">
           Cart (<span id="cart-count" class="mono">0</span>)
@@ -104,14 +119,6 @@
       </div>
     </div>
 
-    <!-- Tab Bar -->
-    <nav class="tab-bar" role="tablist">
-      <button class="tab-btn active" data-tab="keychains">🔑 Resin &amp; Character Keychains</button>
-      <button class="tab-btn festive" data-tab="hampers" id="tab-hampers-btn">🎁 Special Hampers</button>
-      <button class="tab-btn" data-tab="accessories">💍 Accessories Gallery</button>
-      <button class="tab-btn" data-tab="community">🔗 Offers &amp; Community</button>
-    </nav>
-
     <!-- PANEL 1: RESIN (FIRST) + CHARACTER KEYCHAINS (LIVE EXCEL/SHEET) -->
     <section class="panel active" id="panel-keychains">
       <div class="section-header">
@@ -122,9 +129,11 @@
         <button class="btn btn-ghost" onclick="loadCharacterStockFromSheet()">↻ Sync Live Sheet</button>
       </div>
 
-      <div class="alert-strip">
-        <span id="sheet-status">Resin keychains are always available. Character keychains sync live from your Google Sheet.</span>
-      </div>
+      <!-- Dynamic Sync Bar -->
+    <div class="alert-strip">
+      <span id="sheet-status">Showing default catalog. Paste your published Google Sheet CSV URL in <code class="mono">js/config.js</code> so tabs, products &amp; descriptions update live.</span>
+      <button class="btn btn-ghost" onclick="loadCatalogFromSheet()" style="font-size:11px;padding:6px 10px;">↻ Sync Live Sheet</button>
+    </div>
 
       <h3 class="sub-heading heading">Resin Keychains</h3>
       <div class="grid" id="grid-resin"></div>
@@ -179,24 +188,29 @@
       </div>
       <div class="social-grid">
         <a id="soc-wa-comm" class="social-card" target="_blank" rel="noopener">
-          <div style="font-size:22px;">💬</div>
-          <div class="heading" style="font-weight:700;">WhatsApp Community</div>
-          <div style="font-size:12px;color:var(--muted);">Join for restock alerts, new character drops &amp; flash deals.</div>
+          <div style="font-size:20px;">💬</div>
+          <div class="heading" style="font-weight:700;font-size:14px;">WhatsApp Community</div>
+          <div style="font-size:12px;color:var(--muted);">Restock alerts, new character drops &amp; flash deals.</div>
         </a>
         <a id="soc-insta" class="social-card" target="_blank" rel="noopener">
-          <div style="font-size:22px;">📸</div>
-          <div class="heading" style="font-weight:700;">Instagram</div>
-          <div style="font-size:12px;color:var(--muted);">@the.keychaincentre — Reels, packing ASMR &amp; new hampers.</div>
+          <div style="font-size:20px;">📸</div>
+          <div class="heading" style="font-weight:700;font-size:14px;">Instagram</div>
+          <div style="font-size:12px;color:var(--muted);">@the.keychaincentre — Reels, packing &amp; hampers.</div>
         </a>
         <a id="soc-fb" class="social-card" target="_blank" rel="noopener">
-          <div style="font-size:22px;">📘</div>
-          <div class="heading" style="font-weight:700;">Facebook</div>
-          <div style="font-size:12px;color:var(--muted);">Follow our page for festive combos &amp; bulk order updates.</div>
+          <div style="font-size:20px;">📘</div>
+          <div class="heading" style="font-weight:700;font-size:14px;">Facebook</div>
+          <div style="font-size:12px;color:var(--muted);">Festive combos &amp; updates.</div>
+        </a>
+        <a id="soc-yt" class="social-card" target="_blank" rel="noopener">
+          <div style="font-size:20px;">▶️</div>
+          <div class="heading" style="font-weight:700;font-size:14px;">YouTube</div>
+          <div style="font-size:12px;color:var(--muted);">Shorts, unboxing &amp; hamper reveals.</div>
         </a>
         <a href="javascript:void(0)" onclick="orderBulkWhatsApp()" class="social-card">
-          <div style="font-size:22px;">📦</div>
-          <div class="heading" style="font-weight:700;">Bulk Orders Inquiry</div>
-          <div style="font-size:12px;color:var(--muted);">College, office, events or return gifts — tap to WhatsApp.</div>
+          <div style="font-size:20px;">📦</div>
+          <div class="heading" style="font-weight:700;font-size:14px;">Bulk Orders</div>
+          <div style="font-size:12px;color:var(--muted);">College, office, events — tap to WhatsApp.</div>
         </a>
       </div>
     </section>
@@ -207,6 +221,7 @@
     <div style="margin-top:8px;">
       <a id="ftr-insta" target="_blank" rel="noopener">Instagram</a>
       <a id="ftr-fb" target="_blank" rel="noopener">Facebook</a>
+      <a id="ftr-yt" target="_blank" rel="noopener">YouTube</a>
       <a id="ftr-wa" target="_blank" rel="noopener">WhatsApp Community</a>
     </div>
   </footer>
