@@ -55,18 +55,10 @@ function applyCampaignConfig() {
 }
 
 function wireSocialLinks() {
-  ["hdr-insta", "soc-insta", "ftr-insta"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.href = CFG.INSTAGRAM_URL;
-  });
-  ["hdr-fb", "soc-fb", "ftr-fb"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.href = CFG.FACEBOOK_URL;
-  });
-  ["hdr-wa-comm", "soc-wa-comm", "ftr-wa"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.href = CFG.WHATSAPP_COMMUNITY_URL;
-  });
+  ["hdr-insta", "soc-insta", "ftr-insta"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CFG.INSTAGRAM_URL; });
+  ["hdr-fb", "soc-fb", "ftr-fb"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CFG.FACEBOOK_URL; });
+  ["hdr-yt", "soc-yt", "ftr-yt"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CFG.YOUTUBE_URL; });
+  ["hdr-wa-comm", "soc-wa-comm", "ftr-wa"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CFG.WHATSAPP_COMMUNITY_URL; });
 }
 
 function buildTickerBg() {
@@ -203,17 +195,11 @@ function parseCSV(text) {
 }
 
 // Live Google Sheets CSV sync — always replaces characterStock (even when rows are deleted!)
-async function loadCharacterStockFromSheet(silent = false) {
-  const statusEl = document.getElementById("sheet-status");
-  if (!CFG.CHARACTER_SHEET_CSV_URL) {
-    if (!silent) statusEl.textContent = "Paste your published Google Sheet CSV URL in js/config.js to sync live.";
-    return;
-  }
+async function loadCatalogFromSheet(silent = false) {
+  if (!CFG.CATALOG_SHEET_CSV_URL) return;
   try {
-    statusEl.textContent = "Syncing live stock from Google Sheet...";
-    const sep = CFG.CHARACTER_SHEET_CSV_URL.includes("?") ? "&" : "?";
-    const url = CFG.CHARACTER_SHEET_CSV_URL + sep + "cb=" + Date.now();
-    const res = await fetch(url, { cache: "no-store" });
+    const sep = CFG.CATALOG_SHEET_CSV_URL.includes("?") ? "&" : "?";
+    const res = await fetch(CFG.CATALOG_SHEET_CSV_URL + sep + "cb=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const text = await res.text();
     const rows = parseCSV(text);
@@ -222,29 +208,28 @@ async function loadCharacterStockFromSheet(silent = false) {
     for (let i = 1; i < rows.length; i++) {
       const r = rows[i];
       if (!r || r.every(c => !c)) continue;
-      const [sku, name, category, price, status, image, desc] = r;
+      const [tab, section, sku, name, price, mrp, badge, status, image, desc, isHamper, active] = r;
       if (!name) continue;
+      if (String(active || "YES").trim().toUpperCase() === "NO") continue;
       parsed.push({
-        id: sku || "CHR-" + i,
-        sku: sku || "CHR-" + i,
+        tab: tab || "Keychains",
+        section: section || "Items",
+        sku: sku || "ITEM-" + i,
         name,
-        category: category || "Character",
-        price: Number(String(price || "").replace(/[^\d.]/g, "")) || 149,
+        price: Number(String(price || "0").replace(/[^\d.]/g, "")) || 0,
+        mrp: Number(String(mrp || "0").replace(/[^\d.]/g, "")) || 0,
+        badge: badge || "",
         status: (status || "IN STOCK").toUpperCase(),
-        image: image || "images/chr-anime.jpg",
-        emoji: "🧸",
+        image: image || "images/resin-photo.png",
         desc: desc || "",
-        isHamper: false
+        isHamper: String(isHamper || "NO").trim().toUpperCase() === "YES"
       });
     }
 
-    // Always replace array so DELETED rows in the Sheet disappear from the website
-    characterStock = parsed;
-    renderAll();
-    const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    statusEl.textContent = `Live Sheet synced at ${timeStr} (${parsed.length} items). Deleted rows may take 1–5 min to clear on Google's CSV cache.`;
+    catalog = parsed;
+    renderCatalog();
   } catch (err) {
-    statusEl.textContent = "Could not sync Google Sheet CSV. Check Publish to web settings in Google Sheets.";
+    console.warn("Could not load Google Sheet CSV:", err);
   }
 }
 
